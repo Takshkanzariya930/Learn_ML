@@ -42,14 +42,16 @@ def PredictChurn(data: UserInput):
                     'Total Charges': [data.Total_Charges]
                 })
     
-    prediction = model.predict(input_df)[0]
-    prediction_probability = model.predict_proba(input_df)
+    THRESHOLD = 0.3
     
-    if prediction == 0:
-      prediction = "No-Churn"
-      prediction_probability = prediction_probability[0, 0]
+    proba = model.predict_proba(input_df)[0]
+    churn_probability = proba[1] 
+    
+    if churn_probability >= THRESHOLD:
+        prediction = "Churn"
+        prediction_probability = churn_probability
     else:
-      prediction = "Churn"
-      prediction_probability = prediction_probability[0, 1]
-    
+        prediction = "No-Churn"
+        prediction_probability = proba[0]
+        
     return {"Prediction" : prediction, "Confidence": prediction_probability}

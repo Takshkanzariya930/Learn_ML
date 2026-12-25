@@ -5,3 +5,4 @@ static/
 *.csv
 datasets/
 *.npy
+.ml-notes/
