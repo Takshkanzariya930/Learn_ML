@@ -116,3 +116,8 @@ class APIOutput(BaseModel):
         float,
         Field(..., ge=0, le=1, description="Confidence in prediction made (Between 0.0 and 1.0)")
     ]
+    
+    ChurnProbability: Annotated[
+            float,
+            Field(..., ge=0, le=1, description="Probability of customer Churning (Between 0.0 and 1.0)")
+    ]

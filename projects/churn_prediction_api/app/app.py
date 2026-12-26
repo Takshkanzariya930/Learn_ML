@@ -54,4 +54,4 @@ def PredictChurn(data: UserInput):
         prediction = "No-Churn"
         prediction_probability = proba[0]
         
-    return {"Prediction" : prediction, "Confidence": prediction_probability}
+    return {"Prediction" : prediction, "Confidence": prediction_probability, "ChurnProbability": churn_probability}
